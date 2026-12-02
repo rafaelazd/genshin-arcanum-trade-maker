@@ -2,6 +2,8 @@
 
 Ferramenta simples para montar e compartilhar sua lista de troca de cartas do Lunar Arcanum (Genshin Impact).
 
+**Acesse:** https://rafaelazd.github.io/genshin-arcanum-trade-maker/
+
 ## O que dá para fazer
 
 - Marcar as cartas que você **tem** sobrando e as que **procura**, com um toque ou arrastando
@@ -15,18 +17,8 @@ Tudo fica salvo no próprio navegador (localStorage). Nenhum dado é enviado par
 
 ## Como usar
 
-Acesse a versão publicada ou rode localmente.
+Acesse a [versão publicada](https://rafaelazd.github.io/genshin-arcanum-trade-maker/) ou rode localmente.
 
-### Rodando localmente
-
-Por ser um site estático, basta servir a pasta com qualquer servidor HTTP:
-
-```bash
-python3 -m http.server 8000
-# depois abra http://localhost:8000
-```
-
-> Abrir o `index.html` direto pelo navegador (`file://`) funciona para montar a lista, mas a geração da imagem pode falhar por restrições de segurança do navegador. Prefira um servidor local.
 
 ## Estrutura
 
