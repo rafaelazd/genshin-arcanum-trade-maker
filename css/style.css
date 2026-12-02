@@ -1,0 +1,586 @@
+/*
+ * Troca de Lunar Arcanum
+ * Tema: mesa de troca noturna, índigo + prata + lilás.
+ * Fontes: Cinzel Decorative (título), Cinzel (títulos e nomes), Inter (interface).
+ */
+
+/* ---------- Variáveis e base ---------- */
+
+:root {
+    color-scheme: dark;
+    --bg: #0a0b22;
+    --panel: rgba(18, 19, 56, .72);
+    --line: rgba(207, 211, 230, .18);
+    --ink: #ecebf7;
+    --soft: #aeabcf;
+    --silver: #d9dcec;
+    --lilac: #b9a6ff;
+    --hi: #e7c77b;
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 Inter, system-ui, sans-serif;
+    overflow-x: clip;
+}
+
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url("../img/bg.webp") bottom / cover no-repeat;
+}
+
+.sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, transparent 0, rgba(10, 11, 34, .55) 85%);
+}
+
+.wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 40px) max(4vw, 14px) 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ---------- Tipografia ---------- */
+
+h1,
+h2 {
+    margin: 0;
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+h1 {
+    font-family: "Cinzel Decorative", Cinzel, serif;
+    font-weight: 900;
+    font-size: clamp(28px, 3.2vw, 46px);
+    line-height: 1.05;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+.hint {
+    margin: 0;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+/* ---------- Cabeçalho e formulário ---------- */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+header > div {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+header > .tools {
+    flex: none;
+}
+
+.who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input[type="text"] {
+    min-height: 44px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: rgba(10, 11, 34, .7);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+input[type="text"]:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--lilac);
+    outline-offset: 2px;
+}
+
+/* ---------- Botões ---------- */
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, .12);
+}
+
+button.main {
+    color: #14153a;
+    font-weight: 600;
+    background: var(--silver);
+    border-color: var(--silver);
+}
+
+button.main:hover {
+    background: #fff;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+svg.i {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Layout: coleção fixa à esquerda, mesa à direita ---------- */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+/* ---------- Mesa de troca ---------- */
+
+.board {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.zone {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 280px;
+    padding: 20px 22px 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    transition: border-color .15s, background .15s;
+}
+
+.zone.over {
+    border-color: var(--lilac);
+    background: rgba(60, 50, 140, .55);
+}
+
+.zhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+.zhead h2 {
+    flex: none;
+}
+.zhead .count {
+    min-width: 0;
+    text-align: right;
+}
+
+.count {
+    font-size: 14px;
+    color: var(--soft);
+}
+
+.cards {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 10px;
+    justify-content: center;
+    align-content: center;
+}
+
+.empty {
+    max-width: 300px;
+    margin: auto;
+    padding: 28px 20px;
+    font-size: 15px;
+    text-align: center;
+    color: var(--soft);
+    border: 1.5px dashed var(--line);
+    border-radius: 18px;
+}
+
+.seal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.seal .ring {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(10, 11, 34, .85);
+    border: 1.5px solid var(--silver);
+    border-radius: 50%;
+    box-shadow: 0 0 34px rgba(185, 166, 255, .35);
+}
+
+.seal .ring svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--silver);
+}
+
+.seal span {
+    font-family: Cinzel, serif;
+    font-size: 14px;
+    letter-spacing: .2em;
+    text-align: center;
+    color: var(--silver);
+}
+
+/* ---------- Cartas ---------- */
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 0;
+    padding: 6px;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 16px;
+    cursor: grab;
+}
+
+.card:hover {
+    background: rgba(255, 255, 255, .05);
+}
+
+.card.sel {
+    background: rgba(185, 166, 255, .18);
+    box-shadow: 0 0 0 2px var(--lilac);
+}
+
+.card img {
+    display: block;
+    width: auto;
+    pointer-events: none;
+    transition: transform .2s;
+}
+
+.card:hover img {
+    transform: translateY(-3px);
+}
+
+.zone .card img {
+    height: clamp(140px, 13vw, 200px);
+    filter: drop-shadow(0 0 18px rgba(140, 130, 255, .35));
+}
+
+#have .card img {
+    height: clamp(150px, 14vw, 220px);
+}
+
+.cat .card img {
+    height: 112px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .5));
+}
+
+.nm {
+    max-width: 140px;
+    font-family: Cinzel, serif;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.1;
+    letter-spacing: .02em;
+    text-align: center;
+}
+
+.nm.none {
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--soft);
+}
+
+.qty {
+    padding: 1px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hi);
+    background: rgba(231, 199, 123, .12);
+    border: 1px solid rgba(231, 199, 123, .5);
+    border-radius: 99px;
+}
+
+/* ---------- Coleção ---------- */
+
+.catwrap {
+    position: sticky;
+    top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: calc(100vh - 32px);
+    padding: 18px 16px;
+    background: rgba(10, 11, 34, .55);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+}
+
+.catwrap.over {
+    border-color: var(--lilac);
+}
+
+.cat {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 8px;
+    overflow-y: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+    margin-right: -6px;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.cat .nm {
+    font-size: 13px;
+}
+
+.cat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 6px 8px;
+    border-radius: 16px;
+}
+
+.cat-item .card {
+    flex: 1;
+}
+
+.cat-item.in-have {
+    background: rgba(217, 220, 236, .08);
+}
+
+.cat-item.in-want {
+    background: rgba(185, 166, 255, .12);
+}
+
+.quick-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.quick {
+    justify-content: center;
+    width: 100%;
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 99px;
+}
+
+.quick-have.on {
+    color: #14153a;
+    font-weight: 600;
+    background: var(--silver);
+    border-color: var(--silver);
+}
+
+.quick-want.on {
+    color: #14153a;
+    font-weight: 600;
+    background: var(--lilac);
+    border-color: var(--lilac);
+}
+
+/* ---------- Bandeja da carta selecionada ---------- */
+
+.tray {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 5;
+    transform: translateX(-50%);
+    width: min(860px, calc(100% - 24px));
+    display: none;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 14px;
+    background: rgba(22, 22, 64, .96);
+    border: 1px solid var(--lilac);
+    border-radius: 20px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
+}
+
+.tray.on {
+    display: flex;
+}
+
+.tray img {
+    width: auto;
+    height: 64px;
+}
+
+.tray input {
+    flex: 1 1 180px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.step b {
+    min-width: 34px;
+    text-align: center;
+}
+
+.step button {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+}
+
+/* ---------- Aviso e diálogo ---------- */
+
+.toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    z-index: 9;
+    transform: translateX(-50%);
+    padding: 10px 18px;
+    font-weight: 600;
+    color: #14153a;
+    background: var(--silver);
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+}
+
+.toast.on {
+    opacity: 1;
+}
+
+dialog {
+    max-width: min(960px, 94vw);
+    padding: 18px;
+    color: var(--ink);
+    background: #14153a;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+dialog img {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, .7);
+}
+
+.dlg-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.dlg-foot {
+    margin-top: 10px;
+}
+
+/* ---------- Responsivo e acessibilidade ---------- */
+
+/* Celular/tablet: mesa em cima, coleção abaixo em faixa com rolagem própria */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .board {
+        order: -1;
+    }
+
+    .zone {
+        min-height: 200px;
+    }
+
+    .catwrap {
+        position: static;
+        max-height: none;
+    }
+
+    .cat {
+        max-height: 60vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

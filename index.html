@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Troca de Lunar Arcanum</title>
+        <meta name="description" content="Monte sua lista de Troca de Lunar Arcanum e gere uma imagem ou texto para compartilhar.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400..900&family=Inter:wght@400;500;600&display=swap">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <div class="sky" aria-hidden="true"></div>
+
+        <div class="wrap">
+            <header>
+                <div>
+                    <h1 data-i18n="title">Troca de Lunar Arcanum</h1>
+                    <p class="hint" data-i18n="intro">Marque na coleção as cartas que você tem sobrando e as que procura, ou arraste-as para os painéis.</p>
+                </div>
+                <div class="tools">
+                    <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+                    <button id="undo" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="undo">Desfazer</span></button>
+                    <button id="copy" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-i18n="copy">Copiar texto</span></button>
+                    <button id="png" type="button" class="main"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span data-i18n="png">Gerar imagem</span></button>
+                </div>
+            </header>
+
+            <div class="who">
+                <input type="text" id="nick" placeholder="Seu nick" aria-label="Seu nick" data-i18n-placeholder="nick" data-i18n-aria-label="nick" autocomplete="off">
+                <input type="text" id="uid" placeholder="UID" aria-label="UID" autocomplete="off" inputmode="numeric">
+            </div>
+
+            <div class="layout">
+                <section class="catwrap" id="catwrap" data-zone="">
+                    <div class="zhead">
+                        <h2 data-i18n="collection">Coleção</h2>
+                        <span class="count" data-i18n="dropHere">Solte aqui para tirar da troca</span>
+                    </div>
+                    <div class="cat" id="cat"></div>
+                </section>
+
+                <section class="board">
+                    <div class="zone" id="have" data-zone="have">
+                        <div class="zhead">
+                            <h2 data-i18n="have">Tenho</h2>
+                            <span class="count" id="haveCount"></span>
+                        </div>
+                        <div class="cards" id="haveCards"></div>
+                    </div>
+
+                    <div class="seal" aria-hidden="true">
+                        <div class="ring">
+                            <svg class="i" viewBox="0 0 24 24"><path d="M4 8h14"/><path d="m14 4 4 4-4 4"/><path d="M20 16H6"/><path d="m10 12-4 4 4 4"/></svg>
+                        </div>
+                        <span data-i18n="seal">TROCO POR</span>
+                    </div>
+
+                    <div class="zone" id="want" data-zone="want">
+                        <div class="zhead">
+                            <h2 data-i18n="want">Procuro</h2>
+                            <span class="count" id="wantCount"></span>
+                        </div>
+                        <div class="cards" id="wantCards"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="tray" id="tray" role="region" aria-label="Carta selecionada" data-i18n-aria-label="selectedCard">
+            <img id="tImg" alt="">
+            <input type="text" id="tName" placeholder="Nome da carta" aria-label="Nome da carta" data-i18n-placeholder="cardName" data-i18n-aria-label="cardName">
+            <div class="step" id="tStep">
+                <button type="button" id="qMinus" aria-label="Diminuir quantidade" data-i18n-aria-label="qtyMinus">−</button>
+                <b id="qVal">1</b>
+                <button type="button" id="qPlus" aria-label="Aumentar quantidade" data-i18n-aria-label="qtyPlus">+</button>
+            </div>
+            <button type="button" id="toHave" data-i18n="have">Tenho</button>
+            <button type="button" id="toWant" data-i18n="want">Procuro</button>
+            <button type="button" id="toNone" data-i18n="remove">Tirar da troca</button>
+            <button type="button" id="close" aria-label="Fechar" data-i18n-aria-label="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+
+        <dialog id="dlg">
+            <div class="dlg-head">
+                <strong id="dlgMsg" data-i18n="dlgTitle">Sua imagem de troca</strong>
+                <div class="tools">
+                    <button type="button" id="dlgSave" class="main" data-i18n="download">Baixar PNG</button>
+                    <button type="button" id="dlgClose" data-i18n="close">Fechar</button>
+                </div>
+            </div>
+            <img id="dlgImg" alt="Prévia da imagem de troca" data-i18n-alt="dlgAlt">
+            <p class="hint dlg-foot" data-i18n="dlgFoot">Se o download não funcionar aqui, toque e segure (ou clique com o botão direito) na imagem para salvar.</p>
+        </dialog>
+
+        <div class="toast" id="toast" role="status"></div>
+
+        <script src="js/app.js"></script>
+    </body>
+</html>
