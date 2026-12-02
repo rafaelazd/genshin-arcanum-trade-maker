@@ -60,13 +60,13 @@
             copy: 'Copiar texto',
             png: 'Gerar imagem',
             nick: 'Seu nick',
+            toTop: 'Voltar ao topo',
             collection: 'Coleção',
             dropHere: 'Solte aqui para tirar da troca',
             have: 'Tenho',
             want: 'Procuro',
             seal: 'TROCO POR',
             selectedCard: 'Carta selecionada',
-            cardName: 'Nome da carta',
             qtyMinus: 'Diminuir quantidade',
             qtyPlus: 'Aumentar quantidade',
             remove: 'Tirar da troca',
@@ -100,13 +100,13 @@
             copy: 'Copy text',
             png: 'Generate image',
             nick: 'Your nickname',
+            toTop: 'Back to top',
             collection: 'Collection',
             dropHere: 'Drop here to remove',
             have: 'Have',
             want: 'Want',
             seal: 'TRADING FOR',
             selectedCard: 'Selected card',
-            cardName: 'Card name',
             qtyMinus: 'Decrease quantity',
             qtyPlus: 'Increase quantity',
             remove: 'Remove from trade',
@@ -345,13 +345,36 @@
             : `<div class="empty">${emptyText}</div>`;
     }
 
+    // Ids presentes em cada painel no último render (para animar só as cartas que chegaram)
+    let shown = null;
+
+    function animateArrivals(containerId, ids) {
+        const before = shown && shown[containerId];
+        if (!before) return;
+        $(containerId).querySelectorAll('.card').forEach(el => {
+            if (!before.has(el.dataset.id)) el.classList.add('arrive');
+        });
+    }
+
     function render() {
-        renderZone('haveCards', state.have.map(h => h.id), 'have', t('emptyHave'));
+        const haveIds = state.have.map(h => h.id);
+        renderZone('haveCards', haveIds, 'have', t('emptyHave'));
         renderZone('wantCards', state.want, 'want', t('emptyWant'));
+        animateArrivals('haveCards', haveIds);
+        animateArrivals('wantCards', state.want);
 
         $('haveCount').textContent = t('cards')(state.have.reduce((sum, h) => sum + h.qty, 0));
         $('wantCount').textContent = t('cards')(state.want.length);
         $('cat').innerHTML = state.cards.map(c => cardHTML(c, 'cat')).join('');
+
+        // Entrada escalonada da coleção, só no primeiro render
+        if (!shown) {
+            const cat = $('cat');
+            cat.querySelectorAll('.cat-item').forEach((el, i) => el.style.setProperty('--i', i));
+            cat.classList.add('intro');
+            setTimeout(() => cat.classList.remove('intro'), 1600);
+        }
+        shown = { haveCards: new Set(haveIds), wantCards: new Set(state.want) };
 
         renderTray();
         save();
@@ -372,7 +395,6 @@
 
         tray.classList.add('on');
         $('tImg').src = c.src;
-        if (document.activeElement !== $('tName')) $('tName').value = c.name;
 
         $('tStep').style.display = hasQty ? 'flex' : 'none';
         if (hasQty) $('qVal').textContent = qtyOf(selected);
@@ -409,20 +431,6 @@
     $('undo').onclick = undo;
     $('lang').onclick = () => setLang(lang === 'pt' ? 'en' : 'pt');
 
-    // Renomear gera um único passo de "desfazer" por edição
-    let nameSnapshotTaken = false;
-    $('tName').addEventListener('focus', () => {
-        nameSnapshotTaken = false;
-    });
-    $('tName').addEventListener('input', e => {
-        if (!nameSnapshotTaken) {
-            snapshot();
-            nameSnapshotTaken = true;
-        }
-        findCard(selected).name = e.target.value.slice(0, 40);
-        render();
-    });
-
     document.addEventListener('keydown', e => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'z' && document.activeElement.tagName !== 'INPUT') {
             e.preventDefault();
@@ -442,6 +450,8 @@
         const btn = e.target.closest('.card');
         if (!btn) return;
         dragId = btn.dataset.id;
+        btn.classList.add('lifted');
+        document.body.classList.add('dragging');
         e.dataTransfer.effectAllowed = 'move';
         try {
             e.dataTransfer.setData('text/plain', dragId);
@@ -452,6 +462,8 @@
 
     document.addEventListener('dragend', () => {
         dragId = null;
+        document.body.classList.remove('dragging');
+        document.querySelectorAll('.lifted').forEach(c => c.classList.remove('lifted'));
         document.querySelectorAll('.over').forEach(z => z.classList.remove('over'));
     });
 
@@ -773,9 +785,20 @@
         toast(t('saved'));
     };
 
+    // ---------- Voltar ao topo ----------
+
+    const toTop = $('totop');
+    const updateToTop = () => toTop.classList.toggle('on', window.scrollY > 400);
+    window.addEventListener('scroll', updateToTop, { passive: true });
+    toTop.onclick = () => {
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    };
+
     // ---------- Início ----------
 
     applyLang();
     loadProfile();
     render();
+    updateToTop();
 })();

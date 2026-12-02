@@ -11,26 +11,30 @@
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <div class="sky" aria-hidden="true"></div>
+        <div class="sky" aria-hidden="true">
+            <div class="stars"></div>
+            <div class="stars b"></div>
+        </div>
 
         <div class="wrap">
             <header>
-                <div>
+                <div class="brand">
                     <h1 data-i18n="title">Troca de Lunar Arcanum</h1>
                     <p class="hint" data-i18n="intro">Marque na coleção as cartas que você tem sobrando e as que procura, ou arraste-as para os painéis.</p>
                 </div>
-                <div class="tools">
-                    <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
-                    <button id="undo" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="undo">Desfazer</span></button>
-                    <button id="copy" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-i18n="copy">Copiar texto</span></button>
-                    <button id="png" type="button" class="main"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span data-i18n="png">Gerar imagem</span></button>
+                <div class="side">
+                    <div class="tools">
+                        <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+                        <button id="undo" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="undo">Desfazer</span></button>
+                        <button id="copy" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-i18n="copy">Copiar texto</span></button>
+                        <button id="png" type="button" class="main"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span data-i18n="png">Gerar imagem</span></button>
+                    </div>
+                    <div class="who">
+                        <input type="text" id="nick" placeholder="Seu nick" aria-label="Seu nick" data-i18n-placeholder="nick" data-i18n-aria-label="nick" autocomplete="off">
+                        <input type="text" id="uid" placeholder="UID" aria-label="UID" autocomplete="off" inputmode="numeric">
+                    </div>
                 </div>
             </header>
-
-            <div class="who">
-                <input type="text" id="nick" placeholder="Seu nick" aria-label="Seu nick" data-i18n-placeholder="nick" data-i18n-aria-label="nick" autocomplete="off">
-                <input type="text" id="uid" placeholder="UID" aria-label="UID" autocomplete="off" inputmode="numeric">
-            </div>
 
             <div class="layout">
                 <section class="catwrap" id="catwrap" data-zone="">
@@ -70,7 +74,6 @@
 
         <div class="tray" id="tray" role="region" aria-label="Carta selecionada" data-i18n-aria-label="selectedCard">
             <img id="tImg" alt="">
-            <input type="text" id="tName" placeholder="Nome da carta" aria-label="Nome da carta" data-i18n-placeholder="cardName" data-i18n-aria-label="cardName">
             <div class="step" id="tStep">
                 <button type="button" id="qMinus" aria-label="Diminuir quantidade" data-i18n-aria-label="qtyMinus">−</button>
                 <b id="qVal">1</b>
@@ -93,6 +96,8 @@
             <img id="dlgImg" alt="Prévia da imagem de troca" data-i18n-alt="dlgAlt">
             <p class="hint dlg-foot" data-i18n="dlgFoot">Se o download não funcionar aqui, toque e segure (ou clique com o botão direito) na imagem para salvar.</p>
         </dialog>
+
+        <button type="button" class="totop" id="totop" aria-label="Voltar ao topo" data-i18n-aria-label="toTop"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
 
         <div class="toast" id="toast" role="status"></div>
 

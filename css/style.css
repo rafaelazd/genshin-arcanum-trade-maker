@@ -37,7 +37,121 @@ body {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: url("../img/bg.webp") bottom / cover no-repeat;
+    /* Overlay escuro por cima da imagem (as estrelas continuam acima dele) */
+    background:
+        linear-gradient(#0000005c, #0000005c),
+        url("../img/bg.webp") bottom / cover no-repeat;
+}
+
+/* Estrelas: duas camadas piscando fora de sincronia */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow:
+        41vw 19vh 0 1px #fff,
+        83vw 6vh 0 0px #fff,
+        68vw 12vh 0 0px #fff,
+        74vw 7vh 0 1px #fff,
+        27vw 4vh 0 0px #fff,
+        55vw 53vh 0 0px #fff,
+        30vw 11vh 0 1px #fff,
+        54vw 7vh 0 1px #fff,
+        15vw 28vh 0 2px #fff,
+        80vw 7vh 0 1px #fff,
+        74vw 50vh 0 0px #fff,
+        28vw 5vh 0 1px #fff,
+        17vw 37vh 0 1px #fff,
+        18vw 69vh 0 0px #fff,
+        73vw 39vh 0 1px #fff,
+        87vw 23vh 0 0px #fff,
+        74vw 24vh 0 0px #fff,
+        12vw 70vh 0 2px #fff,
+        8vw 7vh 0 1px #fff,
+        26vw 63vh 0 2px #fff,
+        68vw 54vh 0 0px #fff,
+        59vw 58vh 0 0px #fff,
+        38vw 31vh 0 0px #fff,
+        89vw 31vh 0 0px #fff,
+        73vw 38vh 0 1px #fff,
+        63vw 43vh 0 2px #fff,
+        57vw 36vh 0 1px #fff,
+        9vw 15vh 0 1px #fff,
+        53vw 21vh 0 0px #fff,
+        19vw 62vh 0 1px #fff,
+        5vw 9vh 0 1px #fff,
+        73vw 40vh 0 0px #fff,
+        88vw 44vh 0 1px #fff,
+        63vw 58vh 0 0px #fff,
+        11vw 34vh 0 1px #fff,
+        89vw 8vh 0 0px #fff,
+        93vw 39vh 0 2px #fff,
+        73vw 57vh 0 0px #fff,
+        91vw 49vh 0 2px #fff,
+        44vw 2vh 0 1px #fff,
+        45vw 21vh 0 1px #fff,
+        14vw 63vh 0 0px #fff,
+        27vw 36vh 0 0px #fff,
+        94vw 31vh 0 1px #fff,
+        50vw 63vh 0 0px #fff;
+    filter: drop-shadow(0 0 3px rgba(220, 215, 255, .9));
+    animation: twinkle 3.5s ease-in-out infinite alternate;
+}
+
+.stars.b {
+    box-shadow:
+        21vw 57vh 0 1px #fff,
+        70vw 35vh 0 0px #fff,
+        55vw 70vh 0 0px #fff,
+        90vw 53vh 0 0px #fff,
+        87vw 48vh 0 0px #fff,
+        19vw 10vh 0 0px #fff,
+        19vw 29vh 0 2px #fff,
+        29vw 1vh 0 1px #fff,
+        75vw 23vh 0 0px #fff,
+        36vw 0vh 0 0px #fff,
+        53vw 68vh 0 0px #fff,
+        78vw 40vh 0 0px #fff,
+        88vw 65vh 0 1px #fff,
+        83vw 6vh 0 1px #fff,
+        99vw 50vh 0 1px #fff,
+        51vw 50vh 0 0px #fff,
+        61vw 51vh 0 0px #fff,
+        24vw 8vh 0 0px #fff,
+        56vw 20vh 0 0px #fff,
+        43vw 6vh 0 0px #fff,
+        0vw 19vh 0 1px #fff,
+        12vw 46vh 0 1px #fff,
+        3vw 9vh 0 0px #fff,
+        78vw 48vh 0 0px #fff,
+        81vw 32vh 0 0px #fff,
+        77vw 46vh 0 1px #fff,
+        15vw 14vh 0 1px #fff,
+        59vw 61vh 0 1px #fff,
+        39vw 10vh 0 0px #fff,
+        13vw 43vh 0 2px #fff,
+        33vw 61vh 0 2px #fff,
+        20vw 66vh 0 0px #fff,
+        26vw 67vh 0 0px #fff,
+        18vw 69vh 0 0px #fff,
+        97vw 67vh 0 0px #fff,
+        82vw 11vh 0 2px #fff,
+        33vw 66vh 0 0px #fff,
+        21vw 45vh 0 0px #fff,
+        68vw 69vh 0 1px #fff,
+        42vw 28vh 0 1px #fff;
+    animation-duration: 5s;
+    animation-delay: -2s;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; }
+    to { opacity: 1; }
 }
 
 .sky::after {
@@ -90,22 +204,65 @@ h2 {
 header {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 24px;
-    align-items: flex-end;
+    gap: 20px 40px;
+    align-items: center;
     justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
 }
-header > div {
+
+.brand {
     flex: 1 1 420px;
-    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
-header > .tools {
-    flex: none;
+
+.brand .hint {
+    max-width: 52ch;
+}
+
+/* Coluna da direita: botões em cima, nick + UID embaixo com a mesma largura */
+.side {
+    flex: 0 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.side .tools {
+    justify-content: flex-end;
 }
 
 .who {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 8px;
+}
+
+@media (max-width: 720px) {
+    .side {
+        flex-basis: 100%;
+    }
+
+    /* Idioma | Desfazer | Copiar numa linha; Gerar imagem ocupando a linha toda */
+    .side .tools {
+        display: grid;
+        grid-template-columns: auto 1fr 1fr;
+    }
+
+    .side .tools button {
+        justify-content: center;
+    }
+
+    .side .tools #png {
+        grid-column: 1 / -1;
+    }
+
+    /* Com a bandeja aberta (2 linhas no mobile), sobra espaço para rolar os últimos cards acima dela */
+    body:has(.tray.on) .wrap {
+        padding-bottom: 180px;
+    }
 }
 
 input[type="text"] {
@@ -130,7 +287,7 @@ button:focus-visible {
 .tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 13px;
 }
 
 button {
@@ -206,12 +363,38 @@ svg.i {
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 24px;
-    transition: border-color .15s, background .15s;
+    transition: border-color .15s, background .15s, box-shadow .2s, transform .2s;
 }
 
 .zone.over {
     border-color: var(--lilac);
     background: rgba(60, 50, 140, .55);
+}
+
+/* Durante o arraste: carta de origem "levantada" e zonas convidando a soltar */
+.card.lifted {
+    opacity: .35;
+    transform: scale(.94);
+    transition: opacity .15s, transform .15s;
+}
+
+body.dragging .zone,
+body.dragging .catwrap {
+    border-style: dashed;
+    animation: invite 1.4s ease-in-out infinite alternate;
+}
+
+body.dragging .zone.over,
+body.dragging .catwrap.over {
+    border-style: solid;
+    animation: none;
+    box-shadow: 0 0 0 1px var(--lilac), 0 0 32px rgba(185, 166, 255, .45);
+    transform: scale(1.01);
+}
+
+@keyframes invite {
+    from { border-color: var(--line); }
+    to { border-color: rgba(185, 166, 255, .7); }
 }
 
 .zhead {
@@ -321,6 +504,30 @@ svg.i {
 
 .card:hover img {
     transform: translateY(-3px);
+}
+
+/* Entrada da coleção (classe aplicada só no carregamento) */
+.cat.intro .cat-item {
+    animation: rise .5s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Carta que acabou de chegar em Tenho / Procuro */
+.card.arrive {
+    animation: arrive .45s ease-out, glow .9s ease-out;
+}
+
+@keyframes arrive {
+    from { opacity: 0; transform: scale(.88); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 0 2px var(--hi), 0 0 24px rgba(231, 199, 123, .55); }
+    to { box-shadow: 0 0 0 2px transparent, 0 0 24px transparent; }
 }
 
 .zone .card img {
@@ -471,6 +678,11 @@ svg.i {
 
 .tray.on {
     display: flex;
+    animation: tray-in .25s ease-out;
+}
+
+@keyframes tray-in {
+    from { opacity: 0; transform: translate(-50%, 16px); }
 }
 
 .tray img {
@@ -478,8 +690,12 @@ svg.i {
     height: 64px;
 }
 
-.tray input {
-    flex: 1 1 180px;
+/* Botões de ação esticam para preencher a bandeja (inclusive na linha que quebra) */
+#toHave,
+#toWant,
+#toNone {
+    flex: 1 1 auto;
+    justify-content: center;
 }
 
 .step {
@@ -514,11 +730,13 @@ svg.i {
     border-radius: 12px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity .2s;
+    transition: opacity .2s, transform .2s;
+    transform: translate(-50%, -8px);
 }
 
 .toast.on {
     opacity: 1;
+    transform: translateX(-50%);
 }
 
 dialog {
@@ -553,9 +771,41 @@ dialog::backdrop {
     margin-top: 10px;
 }
 
+/* ---------- Voltar ao topo (só aparece no mobile, depois de rolar) ---------- */
+
+.totop {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 4;
+    display: none;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(22, 22, 64, .92);
+    border: 1px solid var(--lilac);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity .2s, transform .2s, bottom .2s;
+}
+
+.totop.on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+/* Com a bandeja aberta, o botão sobe para não ficar por cima dela */
+body:has(.tray.on) .totop {
+    bottom: 170px;
+}
+
 /* ---------- Responsivo e acessibilidade ---------- */
 
-/* Celular/tablet: mesa em cima, coleção abaixo em faixa com rolagem própria */
+/* Celular/tablet: mesa em cima, coleção abaixo, tudo na rolagem da página */
 @media (max-width: 900px) {
     .layout {
         grid-template-columns: minmax(0, 1fr);
@@ -575,12 +825,20 @@ dialog::backdrop {
     }
 
     .cat {
-        max-height: 60vh;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .totop {
+        display: flex;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    ::before,
+    ::after {
         transition: none !important;
+        animation: none !important;
     }
 }
