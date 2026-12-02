@@ -530,6 +530,15 @@ body.dragging .catwrap.over {
     to { box-shadow: 0 0 0 2px transparent, 0 0 24px transparent; }
 }
 
+.zone .cards {
+    align-items: flex-start;
+}
+
+/* Largura fixa: o nome quebra dentro da célula e o espaçamento fica igual */
+.zone .card {
+    width: 150px;
+}
+
 .zone .card img {
     height: clamp(140px, 13vw, 200px);
     filter: drop-shadow(0 0 18px rgba(140, 130, 255, .35));
